@@ -1,0 +1,1091 @@
+/* =========================================================
+   ENGINE SCROLL EXPERIENCE
+   ========================================================= */
+
+.engine-scroll-frame {
+  position: relative;
+
+  width: 100%;
+  height: 70vh;
+  min-height: 520px;
+
+  overflow-y: auto;
+  overflow-x: hidden;
+
+  border-radius: 16px;
+
+  background: #071019;
+
+  /*
+   * Makes the internal scrolling feel controlled.
+   */
+  overscroll-behavior: contain;
+
+  /*
+   * Smooth scrollbar.
+   */
+  scrollbar-width: thin;
+  scrollbar-color: #315b70 #071019;
+}
+
+
+/* Chrome / Edge scrollbar */
+
+.engine-scroll-frame::-webkit-scrollbar {
+  width: 7px;
+}
+
+.engine-scroll-frame::-webkit-scrollbar-track {
+  background: #071019;
+}
+
+.engine-scroll-frame::-webkit-scrollbar-thumb {
+  background: #315b70;
+  border-radius: 10px;
+}
+
+
+/* =========================================================
+   SCROLL AREA
+   ========================================================= */
+
+.engine-scroll {
+  position: relative;
+
+  width: 100%;
+
+  /*
+   * 7 stages.
+
+   * This gives enough scroll distance for:
+   *
+   * 01 Complete Engine
+   * 02 Cylinders
+   * 03 Connecting Rods
+   * 04 Crankshaft
+   * 05 Exhaust
+   * 06 Oil System
+   * 07 Diagnostics
+   */
+
+  height: 700%;
+
+  background:
+    radial-gradient(
+      circle at 35% 50%,
+      rgba(34, 92, 119, 0.12),
+      transparent 45%
+    ),
+    #071019;
+}
+
+
+/* =========================================================
+   STICKY VIEWPORT
+   ========================================================= */
+
+.engine-sticky {
+  position: sticky;
+
+  top: 0;
+
+  width: 100%;
+  height: 100vh;
+
+  /*
+   * Important:
+   * The sticky viewport must never become taller
+   * than the available EngineScroll frame.
+   */
+
+  min-height: 520px;
+  max-height: 70vh;
+
+  overflow: hidden;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background:
+    radial-gradient(
+      circle at 35% 50%,
+      rgba(17, 58, 78, 0.18),
+      transparent 50%
+    );
+
+  isolation: isolate;
+}
+
+
+/* =========================================================
+   SUBTLE GRID
+   ========================================================= */
+
+.engine-sticky::before {
+  content: "";
+
+  position: absolute;
+
+  inset: 0;
+
+  background-image:
+    linear-gradient(
+      rgba(70, 120, 145, 0.035) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      90deg,
+      rgba(70, 120, 145, 0.035) 1px,
+      transparent 1px
+    );
+
+  background-size: 42px 42px;
+
+  pointer-events: none;
+
+  z-index: -1;
+}
+
+
+/* =========================================================
+   ENGINE MODEL
+   ========================================================= */
+
+.engine-model {
+  position: absolute;
+
+  left: 43%;
+
+  top: 62%;
+
+  width: 520px;
+  height: 400px;
+
+  /*
+   * This transform is ONLY positioning.
+   *
+   * The animation is applied to
+   * .engine-model-inner.
+   */
+
+  transform:
+    translate(-50%, -50%);
+
+  perspective: 1200px;
+
+  z-index: 5;
+}
+
+
+/* =========================================================
+   ENGINE MODEL INNER
+   ========================================================= */
+
+.engine-model-inner {
+  position: relative;
+
+  width: 100%;
+  height: 100%;
+
+  transform-style: preserve-3d;
+
+  /*
+   * Prevent browser interpolation glitches.
+   */
+  transform-origin: center center;
+  will-change: transform;
+
+  transform:
+    translate3d(0, 0, 0)
+    rotateY(0deg)
+    scale(0.88);
+
+  transform-origin: center center;
+}
+
+
+/* =========================================================
+   ENGINE BLOCK
+   ========================================================= */
+
+.engine-block {
+  position: absolute;
+
+  left: 50%;
+  top: 50%;
+
+  width: 430px;
+  height: 180px;
+
+  transform:
+    translate(-50%, -50%);
+
+  background:
+    linear-gradient(
+      145deg,
+      #3b474e,
+      #171e23
+    );
+
+  border: 2px solid #59666e;
+
+  border-radius: 25px;
+
+  box-shadow:
+    0 30px 60px rgba(0, 0, 0, 0.6),
+    inset 0 0 30px rgba(255, 255, 255, 0.04);
+
+  transform-style: preserve-3d;
+}
+
+
+/* =========================================================
+   CYLINDERS
+   ========================================================= */
+
+.cylinder {
+  position: absolute;
+
+  top: -145px;
+
+  width: 90px;
+  height: 150px;
+
+  border-radius:
+    45px 45px 15px 15px;
+
+  background:
+    linear-gradient(
+      90deg,
+      #343e44,
+      #7c888e,
+      #303a40
+    );
+
+  border: 2px solid #9ba5aa;
+
+  box-shadow:
+    inset 8px 0 10px rgba(255,255,255,0.12),
+    inset -8px 0 10px rgba(0,0,0,0.3),
+    0 10px 20px rgba(0,0,0,0.5);
+
+  transition:
+    filter 0.25s ease;
+}
+
+
+.cylinder span {
+  position: absolute;
+
+  left: -7px;
+
+  width: 104px;
+  height: 7px;
+
+  border-radius: 5px;
+
+  background: #8c989e;
+
+  border: 1px solid #465158;
+}
+
+
+.cylinder span:nth-child(1) {
+  top: 25px;
+}
+
+.cylinder span:nth-child(2) {
+  top: 50px;
+}
+
+.cylinder span:nth-child(3) {
+  top: 75px;
+}
+
+.cylinder span:nth-child(4) {
+  top: 100px;
+}
+
+
+/*
+ * Keep cylinders completely inside
+ * the visible engine area.
+ */
+
+.cylinder-1 {
+  left: 35px;
+}
+
+.cylinder-2 {
+  left: 170px;
+}
+
+.cylinder-3 {
+  left: 305px;
+}
+
+
+/* CYLINDER TOP */
+
+.cylinder::before {
+  content: "";
+
+  position: absolute;
+
+  top: -20px;
+  left: 10px;
+
+  width: 66px;
+  height: 25px;
+
+  border-radius: 50%;
+
+  background: #9ba5aa;
+
+  border: 2px solid #c0c7ca;
+}
+
+
+/* SPARK PLUG */
+
+.cylinder::after {
+  content: "";
+
+  position: absolute;
+
+  top: -48px;
+  left: 38px;
+
+  width: 14px;
+  height: 35px;
+
+  border-radius: 4px;
+
+  background: #d5d9db;
+
+  border: 2px solid #7c878d;
+}
+
+
+/* =========================================================
+   CRANKSHAFT
+   ========================================================= */
+
+.crankshaft {
+  position: absolute;
+
+  left: 55px;
+  bottom: 25px;
+
+  width: 320px;
+  height: 25px;
+
+  background: #b5bec2;
+
+  border-radius: 20px;
+
+  box-shadow:
+    0 0 12px rgba(255,255,255,0.2);
+}
+
+
+.crankshaft div {
+  position: absolute;
+
+  top: -18px;
+
+  width: 45px;
+  height: 60px;
+
+  border-radius: 10px;
+
+  background: #303a40;
+
+  border: 2px solid #6d797f;
+}
+
+
+.crankshaft div:nth-child(1) {
+  left: 30px;
+}
+
+.crankshaft div:nth-child(2) {
+  left: 135px;
+}
+
+.crankshaft div:nth-child(3) {
+  left: 240px;
+}
+
+
+/* =========================================================
+   CONNECTING RODS
+   ========================================================= */
+
+.connecting-rod {
+  position: absolute;
+
+  width: 18px;
+  height: 110px;
+
+  background:
+    linear-gradient(
+      90deg,
+      #8b969c,
+      #d2d7d9,
+      #737e84
+    );
+
+  border-radius: 10px;
+
+  transform-origin:
+    top center;
+
+  box-shadow:
+    0 0 8px rgba(255,255,255,0.08);
+}
+
+
+.rod-1 {
+  left: 85px;
+  top: 65px;
+}
+
+
+.rod-2 {
+  left: 215px;
+  top: 65px;
+}
+
+
+.rod-3 {
+  left: 345px;
+  top: 65px;
+}
+
+
+/* =========================================================
+   OIL FILTER
+   ========================================================= */
+
+.oil-filter {
+  position: absolute;
+
+  right: -60px;
+  bottom: 15px;
+
+  width: 65px;
+  height: 85px;
+
+  border-radius: 10px;
+
+  background:
+    linear-gradient(
+      90deg,
+      #0d4264,
+      #1675a8,
+      #0d4264
+    );
+
+  border: 2px solid #398bb8;
+
+  box-shadow:
+    0 8px 15px rgba(0,0,0,0.5);
+}
+
+
+/* =========================================================
+   EXHAUST
+   ========================================================= */
+
+.exhaust {
+  position: absolute;
+
+  width: 55px;
+  height: 55px;
+
+  border-radius: 50%;
+
+  border: 10px solid #8c5135;
+
+  box-shadow:
+    inset 0 0 8px rgba(0,0,0,0.6),
+    0 0 12px rgba(140,81,53,0.25);
+}
+
+
+.exhaust-1 {
+  left: 70px;
+  bottom: -65px;
+}
+
+
+.exhaust-2 {
+  left: 190px;
+  bottom: -65px;
+}
+
+
+.exhaust-3 {
+  left: 310px;
+  bottom: -65px;
+}
+
+
+/* =========================================================
+   INFORMATION PANEL
+   ========================================================= */
+
+.engine-info {
+  position: absolute;
+
+  right: 7%;
+
+  top: 50%;
+
+  width: 360px;
+
+  transform:
+    translate3d(0, 0, 0)
+    translateY(-50%);
+
+  padding: 35px;
+
+  border-left:
+    2px solid #3f9bc5;
+
+  background:
+    rgba(7, 16, 25, 0.78);
+
+  backdrop-filter:
+    blur(10px);
+
+  z-index: 5;
+
+  will-change: transform, opacity;
+}
+
+
+.engine-info-inner {
+  display: block;
+}
+
+
+/* =========================================================
+   NUMBER
+   ========================================================= */
+
+.engine-number {
+  font-size: 14px;
+
+  letter-spacing: 4px;
+
+  color: #5bb7e5;
+
+  margin-bottom: 15px;
+}
+
+
+/* =========================================================
+   TITLE
+   ========================================================= */
+
+.engine-info h2 {
+  margin: 0 0 15px;
+
+  font-size: 28px;
+
+  line-height: 1.15;
+
+  letter-spacing: 2px;
+
+  color: #e8eef1;
+}
+
+
+/* =========================================================
+   DESCRIPTION
+   ========================================================= */
+
+.engine-info p {
+  margin: 0;
+
+  line-height: 1.7;
+
+  color: #9baab2;
+
+  font-size: 15px;
+}
+
+
+/* =========================================================
+   PROGRESS
+   ========================================================= */
+
+.engine-progress {
+  display: flex;
+
+  gap: 8px;
+
+  margin-top: 30px;
+}
+
+
+.engine-progress span {
+  width: 35px;
+  height: 3px;
+
+  background: #33434d;
+
+  transition:
+    width 0.35s ease,
+    background 0.35s ease,
+    box-shadow 0.35s ease;
+}
+
+
+.engine-progress span.active {
+  width: 55px;
+
+  background: #4db2df;
+
+  box-shadow:
+    0 0 8px rgba(77,178,223,0.7);
+}
+
+
+/* =========================================================
+   SCROLL HINT
+   ========================================================= */
+
+.scroll-hint {
+  margin-top: 25px;
+
+  font-size: 9px;
+
+  letter-spacing: 4px;
+
+  color: #536872;
+
+  text-transform: uppercase;
+}
+
+
+/* =========================================================
+   ENGINE GLOW
+   ========================================================= */
+
+.engine-model::before {
+  content: "";
+
+  position: absolute;
+
+  left: 50%;
+  top: 50%;
+
+  width: 360px;
+  height: 280px;
+
+  transform:
+    translate(-50%, -50%);
+
+  background:
+    radial-gradient(
+      ellipse,
+      rgba(55, 173, 220, 0.10),
+      transparent 65%
+    );
+
+  filter: blur(15px);
+
+  pointer-events: none;
+
+  z-index: -1;
+}
+
+
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+
+@media (max-width: 1200px) {
+
+  .engine-model {
+    left: 34%;
+     top: 36%;
+
+    width: 520px;
+    height: 400px;
+    transform:
+      translate(-50%, -50%)
+      scale(0.82);
+  }
+
+  .engine-info {
+    right: 4%;
+
+    width: 320px;
+
+    padding: 28px;
+  }
+}
+
+
+/* =========================================================
+   TABLET
+   ========================================================= */
+
+@media (max-width: 900px) {
+
+  .engine-scroll-frame {
+    height: 75vh;
+
+    min-height: 650px;
+  }
+
+
+  .engine-sticky {
+    height: 75vh;
+
+    min-height: 650px;
+
+    max-height: none;
+  }
+
+
+  .engine-model {
+    left: 50%;
+    top: 35%;
+
+    width: 520px;
+    height: 400px;
+
+    transform:
+      translate(-50%, -50%)
+      scale(0.68);
+  }
+
+
+  .engine-info {
+    left: 5%;
+    right: 5%;
+
+    bottom: 25px;
+    top: auto;
+
+    width: auto;
+
+    padding: 20px;
+  }
+
+
+  .engine-info h2 {
+    font-size: 22px;
+  }
+
+
+  .engine-info p {
+    font-size: 14px;
+  }
+}
+
+
+/* =========================================================
+   MOBILE
+   ========================================================= */
+
+@media (max-width: 600px) {
+
+  .engine-scroll-frame {
+    height: 75vh;
+
+    min-height: 600px;
+  }
+
+
+  .engine-sticky {
+    height: 75vh;
+
+    min-height: 600px;
+  }
+
+
+  .engine-model {
+    top: 29%;
+
+    transform:
+      translate(-50%, -50%)
+      scale(0.48);
+  }
+
+
+  .engine-info {
+    bottom: 15px;
+
+    padding: 18px;
+  }
+
+
+  .engine-info h2 {
+    font-size: 19px;
+  }
+
+
+  .engine-info p {
+    font-size: 13px;
+
+    line-height: 1.5;
+  }
+
+
+  .engine-progress {
+    margin-top: 20px;
+
+    gap: 5px;
+  }
+
+
+  .engine-progress span {
+    width: 20px;
+  }
+
+
+  .engine-progress span.active {
+    width: 30px;
+  }
+}
+/* =========================================================
+   ACTIVE ENGINE COMPONENT HIGHLIGHTING
+   ========================================================= */
+
+.engine-model-inner .cylinder,
+.engine-model-inner .connecting-rod,
+.engine-model-inner .crankshaft,
+.engine-model-inner .oil-filter,
+.engine-model-inner .exhaust {
+  transition:
+    filter 0.35s ease,
+    box-shadow 0.35s ease,
+    opacity 0.35s ease;
+}
+
+
+/* =========================================
+   DEFAULT
+========================================= */
+
+.engine-model-inner.active-part-0 .cylinder,
+.engine-model-inner.active-part-0 .connecting-rod,
+.engine-model-inner.active-part-0 .crankshaft,
+.engine-model-inner.active-part-0 .oil-filter,
+.engine-model-inner.active-part-0 .exhaust {
+  filter:
+    drop-shadow(0 0 5px rgba(77,178,223,0.35));
+}
+
+
+/* =========================================
+   CYLINDERS
+========================================= */
+
+.engine-model-inner.active-part-1 .cylinder {
+  filter:
+    brightness(1.25)
+    drop-shadow(0 0 14px rgba(77,178,223,0.9));
+
+  box-shadow:
+    0 0 25px rgba(77,178,223,0.55),
+    inset 8px 0 10px rgba(255,255,255,0.12),
+    inset -8px 0 10px rgba(0,0,0,0.3);
+}
+
+
+/* =========================================
+   CONNECTING RODS
+========================================= */
+
+.engine-model-inner.active-part-2 .connecting-rod {
+  filter:
+    brightness(1.4)
+    drop-shadow(0 0 12px rgba(77,178,223,0.95));
+
+  box-shadow:
+    0 0 18px rgba(77,178,223,0.75);
+}
+
+
+/* =========================================
+   CRANKSHAFT
+========================================= */
+
+.engine-model-inner.active-part-3 .crankshaft {
+  filter:
+    brightness(1.35)
+    drop-shadow(0 0 14px rgba(77,178,223,0.9));
+
+  box-shadow:
+    0 0 25px rgba(77,178,223,0.75);
+}
+
+
+/* =========================================
+   EXHAUST
+========================================= */
+
+.engine-model-inner.active-part-4 .exhaust {
+  filter:
+    brightness(1.35)
+    drop-shadow(0 0 14px rgba(226,103,54,0.9));
+
+  box-shadow:
+    inset 0 0 8px rgba(0,0,0,0.6),
+    0 0 25px rgba(226,103,54,0.75);
+}
+
+
+/* =========================================
+   OIL SYSTEM
+========================================= */
+
+.engine-model-inner.active-part-5 .oil-filter {
+  filter:
+    brightness(1.35)
+    drop-shadow(0 0 15px rgba(22,117,168,0.95));
+
+  box-shadow:
+    0 0 30px rgba(22,117,168,0.8);
+}
+
+
+/* =========================================
+   DIAGNOSTICS
+========================================= */
+
+.engine-model-inner.active-part-6 .engine-block {
+  box-shadow:
+    0 30px 60px rgba(0,0,0,0.6),
+    0 0 35px rgba(77,178,223,0.35),
+    inset 0 0 30px rgba(255,255,255,0.04);
+}
+
+
+/* =========================================================
+   PART LABEL
+   ========================================================= */
+
+/* .engine-part-label {
+  position: absolute;
+
+  left: 8%;
+
+  top: 50%;
+
+  transform:
+    translateY(-50%);
+
+  display: flex;
+  align-items: center;
+
+  z-index: 6;
+
+  pointer-events: none;
+} */
+
+
+.part-label-line {
+  width: 75px;
+  height: 1px;
+
+  background:
+    linear-gradient(
+      90deg,
+      transparent,
+      #4db2df
+    );
+
+  box-shadow:
+    0 0 8px rgba(77,178,223,0.5);
+}
+
+
+.part-label-content {
+  margin-left: 12px;
+
+  display: flex;
+  flex-direction: column;
+
+  min-width: 150px;
+}
+
+
+.part-label-number {
+  font-size: 11px;
+
+  letter-spacing: 4px;
+
+  color: #4db2df;
+
+  margin-bottom: 6px;
+}
+
+
+.part-label-content strong {
+  font-size: 12px;
+
+  letter-spacing: 2px;
+
+  color: #dce8ed;
+
+  white-space: nowrap;
+}
+
+
+.part-label-content small {
+  margin-top: 5px;
+
+  font-size: 8px;
+
+  letter-spacing: 2px;
+
+  color: #536872;
+}
+
+
+/* =========================================================
+   RESPONSIVE LABEL
+   ========================================================= */
+
+@media (max-width: 1200px) {
+
+  .engine-part-label {
+    left: 3%;
+  }
+
+  .part-label-line {
+    width: 45px;
+  }
+
+  .part-label-content strong {
+    font-size: 10px;
+  }
+}
+
+
+@media (max-width: 900px) {
+
+  .engine-part-label {
+    left: 5%;
+
+    top: 12%;
+    transform: none;
+  }
+
+  .part-label-line {
+    display: none;
+  }
+
+  .part-label-content {
+    margin-left: 0;
+  }
+}
